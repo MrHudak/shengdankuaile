@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣诞快乐</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0e0b16;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            color: white;
+        }
+
+        /* 圣诞树的样式 */
+        .tree {
+            position: relative;
+            width: 0;
+            height: 0;
+            margin: 20px auto;
+        }
+
+        .tree::before, .tree::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tree .branch {
+            position: absolute;
+            width: 200px;
+            height: 20px;
+            background-color: green;
+            border-radius: 10px;
+            transform-origin: center;
+            animation: branchAnimation 2s ease-in-out infinite;
+        }
+
+        .tree .branch:nth-child(1) {
+            top: 0;
+            width: 200px;
+        }
+        .tree .branch:nth-child(2) {
+            top: 20px;
+            width: 250px;
+            animation-duration: 2.5s;
+        }
+        .tree .branch:nth-child(3) {
+            top: 50px;
+            width: 300px;
+            animation-duration: 3s;
+        }
+        .tree .branch:nth-child(4) {
+            top: 90px;
+            width: 350px;
+            animation-duration: 3.5s;
+        }
+        .tree .branch:nth-child(5) {
+            top: 130px;
+            width: 400px;
+            animation-duration: 4s;
+        }
+
+        @keyframes branchAnimation {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(0.8); }
+        }
+
+        /* 圣诞树顶部的星星 */
+        .star {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: yellow;
+            animation: twinkle 1s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        /* 圣诞树装饰 */
+        .ornaments {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+
+        .ornament {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: red;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: ornamentAnimation 2s ease-in-out infinite;
+        }
+
+        .ornament:nth-child(1) {
+            top: 20px;
+            left: 40%;
+            background-color: red;
+        }
+
+        .ornament:nth-child(2) {
+            top: 50px;
+            left: 60%;
+            background-color: yellow;
+        }
+
+        .ornament:nth-child(3) {
+            top: 80px;
+            left: 30%;
+            background-color: blue;
+        }
+
+        .ornament:nth-child(4) {
+            top: 120px;
+            left: 55%;
+            background-color: purple;
+        }
+
+        .ornament:nth-child(5) {
+            top: 150px;
+            left: 45%;
+            background-color: orange;
+        }
+
+        @keyframes ornamentAnimation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* 圣诞快乐的文字效果 */
+        h1 {
+            color: #ff595e;
+            font-size: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: textAnimation 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes textAnimation {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* 为了让它好看，页面背景上加上雪花动画 */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            animation: snowAnimation 5s linear infinite;
+        }
+
+        @keyframes snowAnimation {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>圣诞快乐!</h1>
+    <div class="tree">
+        <div class="branch"></div>
+        <div class="branch"></div>
+        <div class="branch"></div>
+        <div class="branch"></div>
+        <div class="branch"></div>
+        <div class="star">⭐</div>
+        <div class="ornaments">
+            <div class="ornament"></div>
+            <div class="ornament"></div>
+            <div class="ornament"></div>
+            <div class="ornament"></div>
+            <div class="ornament"></div>
+        </div>
+    </div>
+
+    <script>
+        // 生成雪花的数量和位置
+        function createSnowflakes() {
+            const snowflakeCount = 50;
+            for (let i = 0; i < snowflakeCount; i++) {
+                let snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.textContent = '❄';
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(snowflake);
+            }
+        }
+
+        // 页面加载时生成雪花
+        window.onload = createSnowflakes;
+    </script>
+</body>
+</html>
